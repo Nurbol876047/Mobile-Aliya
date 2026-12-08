@@ -25,17 +25,17 @@ class FloraCareApp extends StatelessWidget {
     return MaterialApp(
       // Тіл ауысқанда бүкіл интерфейс жаңа тілде қайта сызылады
       key: ValueKey(lang),
-      title: 'FloraCare',
+      title: 'QUNAR',
       debugShowCheckedModeBanner: false,
       theme: buildTheme(dark: false),
       darkTheme: buildTheme(dark: true),
       themeMode: dark ? ThemeMode.dark : ThemeMode.light,
       builder: (context, child) => PhoneFrame(child: child ?? const SizedBox()),
-      home: !authed
-          ? const LoginScreen()
-          : (seen
-              ? RootNav(initialIndex: context.read<AppState>().navIndex)
-              : const OnboardingScreen()),
+      home: !seen
+          ? const OnboardingScreen()
+          : (!authed
+              ? const LoginScreen()
+              : RootNav(initialIndex: context.read<AppState>().navIndex)),
     );
   }
 }

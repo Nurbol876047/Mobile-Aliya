@@ -1,11 +1,11 @@
 {
-    "name": "FloraCare",
-    "short_name": "FloraCare",
+    "name": "QUNAR",
+    "short_name": "QUNAR",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#F5F8F3",
     "theme_color": "#2F6B4C",
-    "description": "A new Flutter project.",
+    "description": "QUNAR — Қызылорда және Қызыл кітап өсімдіктерін ЖИ арқылы талдау және бақылау.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

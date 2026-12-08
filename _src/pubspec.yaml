@@ -1,5 +1,5 @@
 name: flora_care
-description: "FloraCare — фото арқылы өсімдік денсаулығын бақылау (Android/iOS)."
+description: "QUNAR — фото арқылы өсімдік денсаулығын бақылау және Қызыл кітап анықтамалығы (Android/iOS)."
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -29,3 +29,4 @@ flutter:
   uses-material-design: true
   assets:
     - assets/plants/
+    - assets/branding/

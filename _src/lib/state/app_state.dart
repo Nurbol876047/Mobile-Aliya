@@ -110,6 +110,12 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> reopenOnboarding() async {
+    seenOnboarding = false;
+    await _prefs.setBool('seen_onboarding', false);
+    notifyListeners();
+  }
+
 
   // --- сүзгі баптаулары ---
   void setGridView(bool value) {

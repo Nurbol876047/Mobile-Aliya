@@ -114,9 +114,16 @@ class ProfileScreen extends StatelessWidget {
               ),
               const Divider(height: 1),
               ListTile(
+                leading: const Icon(Icons.auto_awesome, color: C.green),
+                title: Text(tr('onb.replay')),
+                trailing: Icon(Icons.chevron_right, color: muted),
+                onTap: s.reopenOnboarding,
+              ),
+              const Divider(height: 1),
+              ListTile(
                 title: Text(tr('prof.about')),
-                trailing: Text(kIsWeb ? 'FloraCare 1.0 · web' : 'FloraCare 1.0',
-                    style: TextStyle(color: muted)),
+                trailing: Text(kIsWeb ? 'QUNAR 1.0 · web' : 'QUNAR 1.0',
+                    style: TextStyle(color: muted, fontWeight: FontWeight.w800)),
               ),
               const Divider(height: 1),
               ListTile(
@@ -124,7 +131,7 @@ class ProfileScreen extends StatelessWidget {
                 title: Text(
                   tr('auth.logout'),
                   style: const TextStyle(
-                      color: C.clayInk, fontWeight: FontWeight.w600),
+                      color: C.clayInk, fontWeight: FontWeight.w800),
                 ),
                 onTap: s.signOut,
               ),

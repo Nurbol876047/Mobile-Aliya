@@ -187,5 +187,89 @@
   "author": "Katrin Schneider / korina.info",
   "license": "CC BY-SA 4.0",
   "title": "Korina_2012-05-15_Elaeagnus_angustifolia_1.jpg"
+ },
+ "turanga": {
+  "file": "turanga.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Populus_euphratica_kz01.jpg",
+  "author": "Krzysztof Ziarnek, Kenraiz",
+  "license": "CC BY-SA 4.0",
+  "title": "Populus euphratica kz01.jpg"
+ },
+ "tulipa_borszczowii": {
+  "file": "tulipa_borszczowii.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Tulipa_borszczowii;_Baikonur_004.jpg",
+  "author": "Yuriy75",
+  "license": "CC BY-SA 3.0",
+  "title": "Tulipa borszczowii; Baikonur 004.jpg"
+ },
+ "tulipa_greigii": {
+  "file": "tulipa_greigii.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Tulipa_greigii_(Aksu_Zhabagly_Nature_Reserve,_Kazakhstan).png",
+  "author": "V.A. Kovshar.",
+  "license": "CC BY-SA 4.0",
+  "title": "Tulipa greigii (Aksu Zhabagly Nature Reserve, Kazakhstan).png"
+ },
+ "tulipa_schrenkii": {
+  "file": "tulipa_schrenkii.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Tulipa_suaveolens._Reader.jpg",
+  "author": "Безуглова Екатерина",
+  "license": "CC BY-SA 4.0",
+  "title": "Tulipa suaveolens. Reader.jpg"
+ },
+ "artemisia_cina": {
+  "file": "artemisia_cina.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Artemisia_cina_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-165.jpg",
+  "author": "Walther Otto Müller",
+  "license": "Public domain",
+  "title": "Artemisia cina - Köhler–s Medizinal-Pflanzen-165.jpg"
+ },
+ "malus_sieversii": {
+  "file": "malus_sieversii.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Malus_sieversii_kz01.jpg",
+  "author": "Krzysztof Ziarnek, Kenraiz",
+  "license": "CC BY-SA 4.0",
+  "title": "Malus sieversii kz01.jpg"
+ },
+ "korolkowia": {
+  "file": "korolkowia.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Fritillaria_sewerzowii_kz01.jpg",
+  "author": "Krzysztof Ziarnek, Kenraiz",
+  "license": "CC BY-SA 4.0",
+  "title": "Fritillaria sewerzowii kz01.jpg"
+ },
+ "peganum": {
+  "file": "peganum.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Peganum_harmala_Baikonur_04.jpg",
+  "author": "Yuriy75",
+  "license": "CC BY-SA 3.0",
+  "title": "Peganum harmala Baikonur 04.jpg"
+ },
+ "oryza": {
+  "file": "oryza.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Kalijira_-_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%9C%E0%A6%BF%E0%A6%B0%E0%A6%BE_-_Paddy_-_DSC00615.jpg",
+  "author": "ROCKY",
+  "license": "CC BY-SA 4.0",
+  "title": "Kalijira - কালিজিরা - Paddy - DSC00615.jpg"
+ },
+ "phragmites": {
+  "file": "phragmites.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Phragmites_australis,_Neuss_(DE)_--_2022_--_3123.jpg",
+  "author": "Anil Öztas",
+  "license": "CC BY-SA 4.0",
+  "title": "Phragmites australis, Neuss (DE) -- 2022 -- 3123.jpg"
+ },
+ "halimodendron": {
+  "file": "halimodendron.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Caragana_halodendron,_Ile_River,_Kazakhstan.jpg",
+  "author": "chernoburko",
+  "license": "CC BY 2.0",
+  "title": "Caragana halodendron, Ile River, Kazakhstan.jpg"
+ },
+ "artemisia": {
+  "file": "artemisia.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:GBIF_8215381_4974437133.jpg",
+  "author": "ELAR corporation (Moscow, Russia)",
+  "license": "CC BY 4.0",
+  "title": "GBIF 8215381 4974437133.jpg"
  }
 }
