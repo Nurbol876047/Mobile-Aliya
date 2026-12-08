@@ -118,6 +118,16 @@ class ProfileScreen extends StatelessWidget {
                 trailing: Text(kIsWeb ? 'FloraCare 1.0 · web' : 'FloraCare 1.0',
                     style: TextStyle(color: muted)),
               ),
+              const Divider(height: 1),
+              ListTile(
+                leading: const Icon(Icons.logout, color: C.clayInk),
+                title: Text(
+                  tr('auth.logout'),
+                  style: const TextStyle(
+                      color: C.clayInk, fontWeight: FontWeight.w600),
+                ),
+                onTap: s.signOut,
+              ),
             ],
           ),
         ),

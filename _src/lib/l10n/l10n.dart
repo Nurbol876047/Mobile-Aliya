@@ -77,6 +77,17 @@ class L10n {
     'order.desc': ['Кему ретімен', 'По убыванию', 'Descending'],
     'order.asc': ['Өсу ретімен', 'По возрастанию', 'Ascending'],
 
+    // --- кіру (логин)
+    'auth.title': ['FloraCare жүйесіне кіру', 'Вход в FloraCare', 'Sign in to FloraCare'],
+    'auth.subtitle': ['Жалғастыру үшін логин мен құпиясөзді енгізіңіз', 'Введите логин и пароль для входа в приложение', 'Enter your username and password to continue'],
+    'auth.login': ['Логин', 'Логин', 'Username'],
+    'auth.loginHint': ['Логинді енгізіңіз', 'Введите логин', 'Enter username'],
+    'auth.password': ['Құпиясөз', 'Пароль', 'Password'],
+    'auth.passwordHint': ['Құпиясөзді енгізіңіз', 'Введите пароль', 'Enter password'],
+    'auth.signIn': ['Кіру', 'Войти', 'Sign in'],
+    'auth.error': ['Логин немесе құпиясөз қате', 'Неверный логин или пароль', 'Invalid username or password'],
+    'auth.logout': ['Шығу', 'Выйти из аккаунта', 'Sign out'],
+
     // --- онбординг
     'onb.skip': ['Өткізіп жіберу', 'Пропустить', 'Skip'],
     'onb.next': ['Келесі', 'Далее', 'Next'],

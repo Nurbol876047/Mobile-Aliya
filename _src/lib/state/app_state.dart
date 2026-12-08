@@ -13,11 +13,18 @@ class AppState extends ChangeNotifier {
 
   final PlantRepo repo;
 
+  static const String hardcodedLogin = 'erkanat';
+  static const String hardcodedPassword = 'erkanat';
+
+  static bool checkCredentials(String login, String password) =>
+      login.trim() == hardcodedLogin && password == hardcodedPassword;
+
   List<Plant> plants = [];
   List<Observation> observations = [];
   bool loading = true;
   bool dark = false;
   bool seenOnboarding = false;
+  bool isAuthenticated = false;
   Lang lang = Lang.kk;
   String userName = '';
 
@@ -80,6 +87,22 @@ class AppState extends ChangeNotifier {
 
   /// Қойындыны есте сақтау (қайта сызуды тудырмайды — тек күй).
   void setNavIndex(int index) => navIndex = index;
+
+  bool signIn(String login, String password) {
+    if (!checkCredentials(login, password)) return false;
+    isAuthenticated = true;
+    if (userName.isEmpty) {
+      userName = hardcodedLogin;
+    }
+    notifyListeners();
+    return true;
+  }
+
+  void signOut() {
+    isAuthenticated = false;
+    navIndex = 0;
+    notifyListeners();
+  }
 
   Future<void> finishOnboarding() async {
     seenOnboarding = true;
