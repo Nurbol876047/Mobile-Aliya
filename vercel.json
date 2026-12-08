@@ -1,0 +1,12 @@
+{
+  "buildCommand": "bash scripts/build_web.sh",
+  "outputDirectory": "_src/build/web",
+  "installCommand": "true",
+  "framework": null,
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://floracare-backend-ynkm.onrender.com/api/:path*"
+    }
+  ]
+}

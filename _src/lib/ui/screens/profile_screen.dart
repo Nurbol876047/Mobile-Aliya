@@ -114,13 +114,6 @@ class ProfileScreen extends StatelessWidget {
               ),
               const Divider(height: 1),
               ListTile(
-                leading: const Icon(Icons.auto_awesome, color: C.green),
-                title: Text(tr('onb.replay')),
-                trailing: Icon(Icons.chevron_right, color: muted),
-                onTap: s.reopenOnboarding,
-              ),
-              const Divider(height: 1),
-              ListTile(
                 title: Text(tr('prof.about')),
                 trailing: Text(kIsWeb ? 'QUNAR 1.0 · web' : 'QUNAR 1.0',
                     style: TextStyle(color: muted, fontWeight: FontWeight.w800)),
