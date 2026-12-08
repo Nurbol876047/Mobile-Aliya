@@ -21,8 +21,17 @@ class ProfileScreen extends StatelessWidget {
     return ListView(
       padding: EdgeInsets.fromLTRB(20, 16, 20, navBarClearance(context)),
       children: [
-        Text(tr('prof.title'),
-            style: const TextStyle(fontSize: 27, fontWeight: FontWeight.w800)),
+        Row(
+          children: [
+            const QunarLogo(size: 34, radius: 11),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(tr('prof.title'),
+                  style: const TextStyle(
+                      fontSize: 26, fontWeight: FontWeight.w900)),
+            ),
+          ],
+        ),
         const SizedBox(height: 16),
         Card(
           child: Padding(

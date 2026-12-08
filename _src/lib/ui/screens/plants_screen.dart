@@ -41,10 +41,12 @@ class _PlantsScreenState extends State<PlantsScreen>
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
+              const QunarLogo(size: 34, radius: 11),
+              const SizedBox(width: 10),
               Expanded(
                 child: Text(tr('plants.title'),
                     style: const TextStyle(
-                        fontSize: 27, fontWeight: FontWeight.w800)),
+                        fontSize: 26, fontWeight: FontWeight.w900)),
               ),
               IconButton(
                 tooltip: tr('home.addPlant'),
@@ -110,15 +112,15 @@ class _MineTab extends StatelessWidget {
                       onChanged: s.setPlantQuery,
                     ),
                   ),
-                  IconButton(
-                    onPressed: () => s.setGridView(true),
-                    icon: Icon(Icons.grid_view_rounded,
-                        color: s.gridView ? C.green : muted),
-                  ),
-                  IconButton(
-                    onPressed: () => s.setGridView(false),
-                    icon: Icon(Icons.view_list_rounded,
-                        color: s.gridView ? muted : C.green),
+                  const SizedBox(width: 10),
+                  ViewModeToggle(
+                    gridView: s.gridView,
+                    onChanged: (grid) {
+                      s.setGridView(grid);
+                      if (s.plants.isEmpty) {
+                        onBrowseCatalog();
+                      }
+                    },
                   ),
                 ],
               ),

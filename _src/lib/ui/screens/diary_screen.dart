@@ -28,8 +28,17 @@ class DiaryScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(tr('diary.title'),
-                  style: const TextStyle(fontSize: 27, fontWeight: FontWeight.w800)),
+              Row(
+                children: [
+                  const QunarLogo(size: 34, radius: 11),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(tr('diary.title'),
+                        style: const TextStyle(
+                            fontSize: 26, fontWeight: FontWeight.w900)),
+                  ),
+                ],
+              ),
               const SizedBox(height: 12),
               TextField(
                 decoration: InputDecoration(

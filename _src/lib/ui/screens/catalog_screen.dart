@@ -51,6 +51,7 @@ class _CatalogBodyState extends State<CatalogBody> {
 
   @override
   Widget build(BuildContext context) {
+    final s = context.watch<AppState>();
     final items = catalog
         .where((c) => (_cat == null || c.category == _cat) && c.matches(_q))
         .toList();
@@ -68,13 +69,24 @@ class _CatalogBodyState extends State<CatalogBody> {
                 style: TextStyle(
                     fontSize: 12.5, fontWeight: FontWeight.w700, color: muted)),
             const SizedBox(height: 10),
-            TextField(
-              style: const TextStyle(fontWeight: FontWeight.w700),
-              decoration: InputDecoration(
-                hintText: tr('cat.search'),
-                prefixIcon: const Icon(Icons.search, color: C.muted),
-              ),
-              onChanged: (v) => setState(() => _q = v),
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                    decoration: InputDecoration(
+                      hintText: tr('cat.search'),
+                      prefixIcon: const Icon(Icons.search, color: C.muted),
+                    ),
+                    onChanged: (v) => setState(() => _q = v),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                ViewModeToggle(
+                  gridView: s.gridView,
+                  onChanged: s.setGridView,
+                ),
+              ],
             ),
             FilterChips(
               value: _cat?.name ?? 'all',
@@ -94,7 +106,7 @@ class _CatalogBodyState extends State<CatalogBody> {
             sliver: SliverToBoxAdapter(
                 child: EmptyBox(tr('cat.notFound'), icon: Icons.search_off)),
           )
-        else
+        else if (s.gridView)
           SliverPadding(
             padding: EdgeInsets.fromLTRB(20, 4, 20, widget.bottomPadding),
             sliver: SliverGrid.builder(
@@ -106,6 +118,15 @@ class _CatalogBodyState extends State<CatalogBody> {
               ),
               itemCount: items.length,
               itemBuilder: (context, i) => CatalogTile(items[i]),
+            ),
+          )
+        else
+          SliverPadding(
+            padding: EdgeInsets.fromLTRB(20, 4, 20, widget.bottomPadding),
+            sliver: SliverList.separated(
+              itemCount: items.length,
+              separatorBuilder: (_, __) => const SizedBox(height: 12),
+              itemBuilder: (context, i) => CatalogListTile(items[i]),
             ),
           ),
       ],
@@ -194,6 +215,81 @@ class CatalogTile extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class CatalogListTile extends StatelessWidget {
+  const CatalogListTile(this.plant, {super.key});
+  final CatalogPlant plant;
+
+  @override
+  Widget build(BuildContext context) {
+    final muted = onSurfaceMuted(context);
+    final isRedBook = plant.category == CatalogCategory.redBook;
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(22),
+        side: BorderSide(
+          color: isRedBook
+              ? C.ruby.withValues(alpha: .45)
+              : (Theme.of(context).brightness == Brightness.dark
+                  ? C.lineDark
+                  : C.line),
+          width: isRedBook ? 1.5 : 1.0,
+        ),
+      ),
+      child: InkWell(
+        onTap: () => Navigator.push(
+            context,
+            MaterialPageRoute(
+                builder: (_) => CatalogDetailScreen(plant: plant))),
+        child: Padding(
+          padding: const EdgeInsets.all(10),
+          child: Row(
+            children: [
+              PlantPhoto(
+                thumb: null,
+                seed: plant.id.hashCode,
+                asset: plant.image,
+                width: 86,
+                height: 86,
+                radius: 16,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      plant.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                          fontSize: 15, fontWeight: FontWeight.w800),
+                    ),
+                    Text(
+                      plant.latin,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: muted,
+                        fontStyle: FontStyle.italic,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    _CategoryChip(plant.category),
+                  ],
+                ),
+              ),
+              Icon(Icons.chevron_right, color: muted),
+            ],
+          ),
         ),
       ),
     );

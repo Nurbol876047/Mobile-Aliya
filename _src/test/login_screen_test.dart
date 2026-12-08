@@ -95,5 +95,20 @@ void main() {
 
     expect(find.byType(LoginScreen), findsNothing);
     expect(find.byType(RootNav), findsOneWidget);
+
+    // 4. Open Plants tab and verify Grid / List view switcher buttons work
+    await t.tap(find.text(tr('nav.plants')));
+    await t.pumpAndSettle();
+
+    expect(find.byKey(const Key('view_mode_grid')), findsOneWidget);
+    expect(find.byKey(const Key('view_mode_list')), findsOneWidget);
+
+    await t.tap(find.byKey(const Key('view_mode_list')));
+    await t.pumpAndSettle();
+    expect(state.gridView, isFalse);
+
+    await t.tap(find.byKey(const Key('view_mode_grid')));
+    await t.pumpAndSettle();
+    expect(state.gridView, isTrue);
   });
 }

@@ -383,6 +383,94 @@ class FilterChips extends StatelessWidget {
   }
 }
 
+/// Тор / Тізім көрінісін ауыстыратын айқын сегментті батырма.
+class ViewModeToggle extends StatelessWidget {
+  const ViewModeToggle({
+    super.key,
+    required this.gridView,
+    required this.onChanged,
+  });
+
+  final bool gridView;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final muted = onSurfaceMuted(context);
+    return Container(
+      height: 46,
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: dark ? C.cardDark : C.card,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: dark ? C.lineDark : C.line),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _ModeBtn(
+            key: const Key('view_mode_grid'),
+            icon: Icons.grid_view_rounded,
+            selected: gridView,
+            muted: muted,
+            onTap: () => onChanged(true),
+          ),
+          const SizedBox(width: 2),
+          _ModeBtn(
+            key: const Key('view_mode_list'),
+            icon: Icons.view_list_rounded,
+            selected: !gridView,
+            muted: muted,
+            onTap: () => onChanged(false),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ModeBtn extends StatelessWidget {
+  const _ModeBtn({
+    super.key,
+    required this.icon,
+    required this.selected,
+    required this.muted,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final bool selected;
+  final Color muted;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final activeBg = dark ? C.greenDarkTheme : C.green;
+    final activeFg = dark ? const Color(0xFF0E1A12) : Colors.white;
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        curve: Curves.easeOut,
+        width: 38,
+        height: 38,
+        decoration: BoxDecoration(
+          color: selected ? activeBg : Colors.transparent,
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Icon(
+          icon,
+          size: 20,
+          color: selected ? activeFg : muted,
+        ),
+      ),
+    );
+  }
+}
+
 /// Өсімдіктің мұқабасы: соңғы скан фотосы → анықтамалық суреті → градиент.
 PlantPhoto plantCover(Plant p, {double? width, double height = 118, double radius = 18}) {
   String? asset;
