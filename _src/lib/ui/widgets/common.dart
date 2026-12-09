@@ -9,6 +9,91 @@ import '../../data/catalog.dart';
 import '../../l10n/l10n.dart';
 import '../theme.dart';
 
+/// QUNAR ресми логотипі (қолданба ішіндегі белгіше + атау).
+class QunarLogo extends StatelessWidget {
+  const QunarLogo({super.key, this.size = 44, this.radius});
+  final double size;
+  final double? radius;
+
+  @override
+  Widget build(BuildContext context) {
+    final r = radius ?? size * 0.30;
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(r),
+        gradient: const LinearGradient(
+          colors: [Color(0xFF2F6B4C), Color(0xFF1A432F)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF1A432F).withValues(alpha: .24),
+            blurRadius: size * 0.24,
+            offset: Offset(0, size * 0.10),
+          ),
+        ],
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Image.asset(
+        'assets/branding/qunar_logo.png',
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+        errorBuilder: (_, __, ___) => Center(
+          child: Icon(Icons.spa, size: size * 0.52, color: Colors.white),
+        ),
+      ),
+    );
+  }
+}
+
+class QunarBrand extends StatelessWidget {
+  const QunarBrand({super.key, this.logoSize = 36, this.fontSize = 21, this.subtitle});
+  final double logoSize;
+  final double fontSize;
+  final String? subtitle;
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        QunarLogo(size: logoSize),
+        const SizedBox(width: 10),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              'QUNAR',
+              style: TextStyle(
+                fontSize: fontSize,
+                fontWeight: FontWeight.w900,
+                letterSpacing: .8,
+                height: 1.05,
+                color: dark ? C.textDark : C.greenInk,
+              ),
+            ),
+            if (subtitle != null)
+              Text(
+                subtitle!,
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w700,
+                  color: onSurfaceMuted(context),
+                ),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
 /// Күй белгісі (Дені сау / Назар аудару керек / Қауіпті жағдай).
 class StatusBadge extends StatelessWidget {
   const StatusBadge(this.status, {super.key, this.compact = false});
@@ -39,7 +124,7 @@ class StatusBadge extends StatelessWidget {
             tr(statusSeverity.containsKey(status) ? 'status.$status' : 'status.none'),
             style: TextStyle(
               fontSize: compact ? 11 : 11.5,
-              fontWeight: FontWeight.w600,
+              fontWeight: FontWeight.w800,
               color: statusColor(status),
             ),
           ),
@@ -149,11 +234,12 @@ class StatCard extends StatelessWidget {
             children: [
               Text(value,
                   style: TextStyle(
-                      fontSize: 25, fontWeight: FontWeight.w800, color: color)),
+                      fontSize: 25, fontWeight: FontWeight.w900, color: color)),
               const SizedBox(height: 2),
               Text(label,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 11, color: C.muted)),
+                  style: const TextStyle(
+                      fontSize: 11, fontWeight: FontWeight.w700, color: C.muted)),
             ],
           ),
         ),
@@ -217,7 +303,7 @@ class SectionTitle extends StatelessWidget {
             child: Text(text,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+                style: const TextStyle(fontSize: 18.5, fontWeight: FontWeight.w900)),
           ),
           if (trailing != null) ...[const SizedBox(width: 8), trailing!],
         ],
@@ -281,7 +367,7 @@ class FilterChips extends StatelessWidget {
               showCheckmark: false,
               labelStyle: TextStyle(
                 fontSize: 13,
-                fontWeight: on ? FontWeight.w700 : FontWeight.w500,
+                fontWeight: on ? FontWeight.w800 : FontWeight.w700,
                 color: on ? Colors.white : C.muted,
               ),
               selectedColor: C.green,
@@ -292,6 +378,94 @@ class FilterChips extends StatelessWidget {
             ),
           );
         }).toList(),
+      ),
+    );
+  }
+}
+
+/// Тор / Тізім көрінісін ауыстыратын айқын сегментті батырма.
+class ViewModeToggle extends StatelessWidget {
+  const ViewModeToggle({
+    super.key,
+    required this.gridView,
+    required this.onChanged,
+  });
+
+  final bool gridView;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final muted = onSurfaceMuted(context);
+    return Container(
+      height: 46,
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: dark ? C.cardDark : C.card,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: dark ? C.lineDark : C.line),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _ModeBtn(
+            key: const Key('view_mode_grid'),
+            icon: Icons.grid_view_rounded,
+            selected: gridView,
+            muted: muted,
+            onTap: () => onChanged(true),
+          ),
+          const SizedBox(width: 2),
+          _ModeBtn(
+            key: const Key('view_mode_list'),
+            icon: Icons.view_list_rounded,
+            selected: !gridView,
+            muted: muted,
+            onTap: () => onChanged(false),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ModeBtn extends StatelessWidget {
+  const _ModeBtn({
+    super.key,
+    required this.icon,
+    required this.selected,
+    required this.muted,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final bool selected;
+  final Color muted;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final activeBg = dark ? C.greenDarkTheme : C.green;
+    final activeFg = dark ? const Color(0xFF0E1A12) : Colors.white;
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        curve: Curves.easeOut,
+        width: 38,
+        height: 38,
+        decoration: BoxDecoration(
+          color: selected ? activeBg : Colors.transparent,
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Icon(
+          icon,
+          size: 20,
+          color: selected ? activeFg : muted,
+        ),
       ),
     );
   }

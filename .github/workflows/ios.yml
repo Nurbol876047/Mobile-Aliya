@@ -2,8 +2,8 @@
 # Flutter жобасы репозиторийдің _src/ қалтасында жатыр, сондықтан барлық қадамдар
 # сол қалтада орындалады (defaults.run.working-directory).
 # Нәтиже: Actions → жұмыс → Artifacts:
-#   floracare-ios-unsigned  — қолтаңбасыз .ipa (Sideloadly/AltStore арқылы орнатылады)
-#   floracare-ios-simulator — Xcode симуляторына арналған .app
+#   qunar-ios-unsigned  — қолтаңбасыз .ipa (Sideloadly/AltStore арқылы орнатылады)
+#   qunar-ios-simulator — Xcode симуляторына арналған .app
 name: Build iOS
 
 on:
@@ -52,13 +52,13 @@ jobs:
           cd build/ios/iphoneos
           mkdir -p Payload
           cp -R Runner.app Payload/
-          zip -qry FloraCare-unsigned.ipa Payload
-          ls -lh FloraCare-unsigned.ipa
+          zip -qry QUNAR-unsigned.ipa Payload
+          ls -lh QUNAR-unsigned.ipa
 
       - uses: actions/upload-artifact@v4
         with:
-          name: floracare-ios-unsigned
-          path: _src/build/ios/iphoneos/FloraCare-unsigned.ipa
+          name: qunar-ios-unsigned
+          path: _src/build/ios/iphoneos/QUNAR-unsigned.ipa
           if-no-files-found: error
 
       # Mac-та Xcode симуляторында ашу үшін (қолтаңба қажет емес)
@@ -68,6 +68,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: floracare-ios-simulator
+          name: qunar-ios-simulator
           path: _src/build/ios/iphonesimulator/Runner.app
           if-no-files-found: error

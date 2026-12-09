@@ -268,9 +268,18 @@ class _AnalyzeScreenState extends State<AnalyzeScreen> {
           widget.plantId == null ? navBarClearance(context) + 12 : 28),
       children: [
         if (widget.plantId == null) ...[
-          Text(tr('scan.title'),
-              style: const TextStyle(fontSize: 27, fontWeight: FontWeight.w800)),
-          const SizedBox(height: 4),
+          Row(
+            children: [
+              const QunarLogo(size: 34, radius: 11),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(tr('scan.title'),
+                    style: const TextStyle(
+                        fontSize: 26, fontWeight: FontWeight.w900)),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
           Text(tr('scan.subtitle'),
               style: TextStyle(fontSize: 13, color: muted)),
         ],

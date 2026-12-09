@@ -1,0 +1,24 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "QUNAR (Mobile / Simulator)",
+      "cwd": "_src",
+      "request": "launch",
+      "type": "dart",
+      "args": [
+        "--dart-define=AI_BACKEND_URL=https://floracare-backend-ynkm.onrender.com"
+      ]
+    },
+    {
+      "name": "QUNAR (Chrome Web)",
+      "cwd": "_src",
+      "request": "launch",
+      "type": "dart",
+      "deviceId": "chrome",
+      "args": [
+        "--dart-define=AI_BACKEND_URL=https://floracare-backend-ynkm.onrender.com"
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 # APK-ны бұлтта құрастыру: жергілікті компьютерге Flutter/Android SDK қажет емес.
 # Flutter жобасы репозиторийдің _src/ қалтасында жатыр, сондықтан барлық қадамдар
 # сол қалтада орындалады (defaults.run.working-directory).
-# Нәтиже: Actions → жұмыс → Artifacts → floracare-apk (≈30 МБ).
+# Нәтиже: Actions → жұмыс → Artifacts → qunar-apk (≈30 МБ).
 name: Build Android APK
 
 on:
@@ -50,7 +50,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: floracare-apk
+          name: qunar-apk
           path: _src/build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
 
@@ -60,5 +60,5 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: floracare-web
+          name: qunar-web
           path: _src/build/web

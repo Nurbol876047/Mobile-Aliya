@@ -5,7 +5,7 @@ library;
 import '../l10n/l10n.dart';
 import 'catalog_credits.dart';
 
-enum CatalogCategory { indoor, garden, native }
+enum CatalogCategory { redBook, native, indoor, garden }
 
 /// [kk, ru, en]
 typedef T3 = List<String>;
@@ -79,6 +79,250 @@ const T3 _fullSun = ['Толық күн', 'Полное солнце', 'Full sun
 const T3 _nonToxic = ['Уытты емес', 'Нетоксично', 'Non-toxic'];
 
 const List<CatalogPlant> _all = [
+  // ===================== Қазақстанның Қызыл кітабы =====================
+  CatalogPlant(
+    id: 'tulipa_borszczowii', category: CatalogCategory.redBook,
+    latin: 'Tulipa borszczowii', family: 'Liliaceae',
+    name: ['Борщов қызғалдағы', 'Тюльпан Борщова', 'Borszczow tulip'],
+    description: [
+      'Қазақстанның Қызыл кітабына енген сирек эндемик қызғалдақ. Сәуір айында қызғылт-сары немесе алқызыл гүл ашып, құмды шөлді көркейтеді.',
+      'Редкий эндемичный тюльпан из Красной книги Казахстана. В апреле распускает ярко-оранжевые или алые цветки среди песчаных барханов.',
+      'A rare endemic tulip listed in the Red Book of Kazakhstan. Blooms in April with fiery orange or scarlet petals across sand dunes.',
+    ],
+    kyzylorda: [
+      'Арал Қарақұмы, Байқоңыр маңы және Қызылқұм құмдарында — тек Қызылорда облысы аумағында кездесетін ерекше қазына.',
+      'Произрастает в Приаральских Каракумах, окрестностях Байконура и песках Кызылкума — природная гордость Кызылординской области.',
+      'Grows in the Aral Karakum, around Baikonur and the Kyzylkum sands — a natural treasure of the Kyzylorda region.',
+    ],
+    light: _fullSun,
+    water: ['Табиғи көктемгі ылғалмен өседі', 'Растёт за счёт весенней природной влаги', 'Relies on natural spring moisture'],
+    temp: ['−35°C-тан +45°C-қа дейін (пиязшығы құмда сақталады)', 'От −35°C до +45°C (луковица глубоко в песке)', 'From −35°C to +45°C (bulb rests deep in sand)'],
+    soil: ['Құмды және құмдақ шөл топырағы', 'Песчаные и супесчаные пустынные почвы', 'Sandy desert soil'],
+    toxicity: ['Пиязшығы жеуге жарамсыз; жұлуға қатаң тыйым салынған', 'Луковица несъедобна; сбор строго запрещён законом', 'Bulb is inedible; picking is strictly prohibited'],
+  ),
+  CatalogPlant(
+    id: 'turanga', category: CatalogCategory.redBook,
+    latin: 'Populus euphratica', family: 'Salicaceae',
+    name: ['Тұранғы (Тораңғы)', 'Туранга разнолистная', 'Euphrates poplar (Turanga)'],
+    description: [
+      'Қазақстанның Қызыл кітабына енген ежелгі реликт ағаш. Бір ағашта әрі жіңішке тал тәрізді, әрі жалпақ терек тәрізді жапырақтар қатар өседі.',
+      'Древнее реликтовое дерево из Красной книги Казахстана. На одном дереве растут листья разной формы — от узких ивовых до округлых тополиных.',
+      'An ancient relic tree in the Red Book of Kazakhstan, famous for bearing both narrow willow-like and broad poplar-like leaves on one tree.',
+    ],
+    kyzylorda: [
+      'Сырдария өзенінің тоғайлары мен Қызылорда облысының шөлді алқаптарында өседі; қазақ халқы киелі ағаш санап, кеспеген.',
+      'Образует уникальные тугайные рощи вдоль Сырдарьи в Кызылординской области; издревле почитается в народе как священное дерево.',
+      'Forms unique tugai groves along the Syr Darya in Kyzylorda region; traditionally revered as a sacred tree.',
+    ],
+    light: _fullSun,
+    water: ['Тамыры тереңдегі жер асты суына жетеді', 'Корни достигают глубоких грунтовых вод', 'Deep roots tap underground water'],
+    temp: ['−35°C-тан +50°C-қа дейін', 'От −35°C до +50°C', 'From −35°C to +50°C'],
+    soil: ['Сортаң, құмды және өзен жайылмасының топырағы', 'Засолённые, песчаные и пойменные почвы', 'Saline, sandy and floodplain soils'],
+    toxicity: _nonToxic,
+  ),
+  CatalogPlant(
+    id: 'tulipa_greigii', category: CatalogCategory.redBook,
+    latin: 'Tulipa greigii', family: 'Liliaceae',
+    name: ['Грейг қызғалдағы', 'Тюльпан Грейга', 'Greig tulip'],
+    description: [
+      '«Қызғалдақтар патшасы» атанған Қызыл кітап өсімдігі. Ірі алқызыл гүлі және қоңырқай дақты көкшіл жапырақтарымен ерекшеленеді.',
+      '«Король тюльпанов», занесённый в Красную книгу Казахстана. Отличается крупным бокаловидным алым цветком и крапчатыми листьями.',
+      'Known as the “King of Tulips” and listed in the Red Book of Kazakhstan, prized for its huge scarlet cup and mottled leaves.',
+    ],
+    kyzylorda: [
+      'Қызылорда облысының Шиелі мен Жаңақорған аудандарындағы Қаратау бөктерінде табиғи түрде кездеседі.',
+      'Встречается в предгорьях Каратау на территории Шиелийского и Жанакорганского районов Кызылординской области.',
+      'Grows wild in the Karatau foothills of Shieli and Zhanakorgan districts in the Kyzylorda region.',
+    ],
+    light: _fullSun,
+    water: ['Көктемде ылғалды, жазда құрғақ кезеңді қажет етеді', 'Весной умеренная влага, летом — сухой период покоя', 'Moist spring followed by a dry summer dormancy'],
+    temp: ['−30°C-тан +40°C-қа дейін', 'От −30°C до +40°C', 'From −30°C to +40°C'],
+    soil: ['Тасты-саздақ, су тоқтамайтын беткей топырағы', 'Щебнисто-суглинистая, хорошо дренированная', 'Stony loam, well-drained slopes'],
+    toxicity: ['Қорғалатын түр — табиғаттан жинауға тыйым салынған', 'Охраняемый вид — сбор в природе запрещён', 'Protected species — wild collection prohibited'],
+  ),
+  CatalogPlant(
+    id: 'artemisia_cina', category: CatalogCategory.redBook,
+    latin: 'Artemisia cina', family: 'Asteraceae',
+    name: ['Дәрмене жусаны (Дәрмене)', 'Полынь цитварная (Дармина)', 'Santonica wormwood (Darmene)'],
+    description: [
+      'Қазақстанның Қызыл кітабына енген аса бағалы дәрілік эндемик. Гүл себеттерінен әлемге әйгілі сантонин дәрілік заты алынған.',
+      'Ценнейший лекарственный эндемик из Красной книги Казахстана. Из цветочных корзинок получают сантонин.',
+      'A prized medicinal endemic in the Red Book of Kazakhstan, historically famous as the source of santonin.',
+    ],
+    kyzylorda: [
+      'Тек Сырдария аңғары мен Оңтүстік Қазақстанның шөлейтті жазықтарында ғана өсетін сирек мұра.',
+      'Уникальный узкий эндемик долины Сырдарьи и предгорных равнин Южного Казахстана.',
+      'A narrow endemic restricted to the Syr Darya valley and plains of Southern Kazakhstan.',
+    ],
+    light: _fullSun,
+    water: ['Құрғақшылыққа өте төзімді', 'Исключительно засухоустойчива', 'Extremely drought-tolerant'],
+    temp: ['−30°C-тан +45°C-қа дейін', 'От −30°C до +45°C', 'From −30°C to +45°C'],
+    soil: ['Сұр топырақ және өзен аңғарының саздағы', 'Серозёмы и долинные суглинки', 'Sierozem and valley loams'],
+    toxicity: ['Құрамында күшті әсер ететін сантонин бар (уытты болуы мүмкін)', 'Содержит сильнодействующий сантонин (ядовита в больших дозах)', 'Contains potent santonin (toxic in high doses)'],
+  ),
+  CatalogPlant(
+    id: 'tulipa_schrenkii', category: CatalogCategory.redBook,
+    latin: 'Tulipa suaveolens', family: 'Liliaceae',
+    name: ['Шренк қызғалдағы', 'Тюльпан Шренка', 'Schrenk tulip'],
+    description: [
+      'Қазақстанның Қызыл кітабына енген хош иісті жабайы қызғалдақ. Қызыл, сары, ақ түсті түрлері мәдени қызғалдақтардың арғы тегі саналады.',
+      'Душистый дикорастущий тюльпан из Красной книги Казахстана — один из родоначальников первых культурных сортов.',
+      'A fragrant wild tulip in the Red Book of Kazakhstan and one of the main ancestors of garden tulips.',
+    ],
+    kyzylorda: [
+      'Солтүстік Арал маңы мен далалық-шөлейтті аймақтарда көктемде қысқа уақыт гүлдейді.',
+      'Встречается в Северном Приаралье и полупустынных степях во время короткого весеннего цветения.',
+      'Blooms briefly in spring across the Northern Aral region and semi-desert steppes.',
+    ],
+    light: _fullSun,
+    water: ['Еріген қар суымен ғана қоректенеді', 'Питается весенними талыми водами', 'Fed by spring snowmelt'],
+    temp: ['Суық қыс пен ыстық жазға бейімделген', 'Устойчив к морозной зиме и жаркому лету', 'Adapted to freezing winters and hot summers'],
+    soil: ['Саздақ және далалық қара-қоңыр топырақ', 'Суглинистые каштановые степные почвы', 'Loamy chestnut steppe soils'],
+    toxicity: ['Қызыл кітаппен қорғалады', 'Охраняется Красной книгой РК', 'Protected by the Red Book of Kazakhstan'],
+  ),
+  CatalogPlant(
+    id: 'korolkowia', category: CatalogCategory.redBook,
+    latin: 'Fritillaria sewerzowii', family: 'Liliaceae',
+    name: ['Северцов корольковиясы', 'Корольковия Северцова', 'Sewerzow fritillary'],
+    description: [
+      'Қазақстанның Қызыл кітабына енген ерекше көпжылдық пиязшықты өсімдік. Қоңырау тәрізді жасыл-қоңырқай гүлдері төмен қарап тұрады.',
+      'Редкое луковичное растение из Красной книги Казахстана с необычными поникающими зеленовато-пурпурными цветками-колокольчиками.',
+      'A rare bulbous plant in the Red Book of Kazakhstan bearing nodding greenish-purple bell flowers.',
+    ],
+    kyzylorda: [
+      'Қызылорда облысымен шектесетін Қаратау жотасының тасты беткейлерінде сәуір–мамырда гүлдейді.',
+      'Цветёт в апреле–мае на каменистых склонах хребта Каратау у южных границ Кызылординской области.',
+      'Flowers in April–May on rocky Karatau slopes bordering southern Kyzylorda region.',
+    ],
+    light: _fullSun,
+    water: ['Көктемгі жауын-шашын жеткілікті', 'Достаточно весенних осадков', 'Spring rainfall is sufficient'],
+    temp: ['Тау бөктерінің континенттік климатына бейім', 'Приспособлена к континентальному климату предгорий', 'Adapted to continental foothill climate'],
+    soil: ['Тасты және ұсақ қиыршықты беткейлер', 'Щебнистые и каменистые склоны', 'Stony and gravelly slopes'],
+    toxicity: ['Пиязшығында алкалоидтар бар; жұлмау керек', 'Луковица содержит алкалоиды; охраняемый вид', 'Bulb contains alkaloids; protected species'],
+  ),
+  CatalogPlant(
+    id: 'malus_sieversii', category: CatalogCategory.redBook,
+    latin: 'Malus sieversii', family: 'Rosaceae',
+    name: ['Сиверс алмасы', 'Яблоня Сиверса', 'Sievers wild apple'],
+    description: [
+      'Жер бетіндегі барлық мәдени алма сорттарының генетикалық атасы. Қазақстанның Қызыл кітабына енген ұлттық табиғи байлық.',
+      'Генетический предок всех культурных сортов яблонь мира. Национальное достояние из Красной книги Казахстана.',
+      'The genetic ancestor of all domestic apple varieties worldwide, protected in the Red Book of Kazakhstan.',
+    ],
+    kyzylorda: [
+      'Қаратау мен оңтүстік тауларынан бастау алады; оның төзімді тегі Қызылорда бақтарындағы алма сорттарын будандастыруға негіз болған.',
+      'Растёт в горах Южного Казахстана и Каратау; её засухоустойчивый генофонд лежит в основе яблоневых садов региона.',
+      'Native to Karatau and Southern Kazakhstan mountains; its hardy genetics underpin local orchard varieties.',
+    ],
+    light: _fullSun,
+    water: ['Терең тамыры құрғақшылыққа төтеп береді', 'Глубокая корневая система устойчива к засухе', 'Deep root system resists drought'],
+    temp: ['−35°C-тан +38°C-қа дейін', 'От −35°C до +38°C', 'From −35°C to +38°C'],
+    soil: ['Таулы-орманды және құнарлы саздақ топырақ', 'Горно-лесные и плодородные суглинки', 'Fertile mountain and loamy soils'],
+    toxicity: _nonToxic,
+  ),
+
+  // ===================== Қызылорда өңірінің өсімдіктері =====================
+  CatalogPlant(
+    id: 'oryza', category: CatalogCategory.native,
+    latin: 'Oryza sativa', family: 'Poaceae',
+    name: ['Сыр күріші (Күріш)', 'Кызылординский рис («Сыр салысы»)', 'Syr Darya rice'],
+    description: [
+      'Қызылорда облысының басты ауылшаруашылық бренді — «Сыр салысы». Су басқан атыздарда өсетін аса маңызды астық дақылы.',
+      'Главный агросимвол Кызылординской области — «Сыр салысы». Злаковая культура, выращиваемая на заливных чеках.',
+      'The agricultural emblem of Kyzylorda (“Syr salysy”), grown in flooded paddy fields along the Syr Darya.',
+    ],
+    kyzylorda: [
+      'Қазақстан күрішінің 85%-дан астамы Сырдария суымен суарылатын Жалағаш, Сырдария, Қармақшы және Қазалы алқаптарында өсіріледі.',
+      'Более 85% казахстанского риса выращивается на орошаемых землях вдоль Сырдарьи в Кызылординской области.',
+      'Over 85% of Kazakhstan rice is grown on Syr Darya irrigated fields in the Kyzylorda region.',
+    ],
+    light: ['Толық күн және ұзақ жылы жаз', 'Полное солнце и долгое жаркое лето', 'Full sun and a long hot summer'],
+    water: ['Вегетация кезінде су басқан атызда өседі', 'Растёт в затопленных водой чеках', 'Grows in flooded paddy checks'],
+    temp: ['22–38°C', '22–38°C', '22–38°C'],
+    soil: ['Сырдария аңғарының аллювийлі-шалғынды топырағы', 'Аллювиально-луговые почвы долины Сырдарьи', 'Alluvial floodplain soils of the Syr Darya'],
+    toxicity: _nonToxic,
+  ),
+  CatalogPlant(
+    id: 'peganum', category: CatalogCategory.native,
+    latin: 'Peganum harmala', family: 'Nitrariaceae',
+    name: ['Адыраспан', 'Гармала обыкновенная (Адыраспан)', 'Syrian rue (Adyrashpan)'],
+    description: [
+      'Ақшыл бес күлтелі гүлі мен өткір иісі бар көпжылдық шөлейт өсімдігі. Қазақ халқы оны ежелден қасиетті әрі емдік шөп санайды.',
+      'Многолетнее пустынно-степное растение с белыми цветками и резким ароматом, издревле почитаемое казахами как священная лекарственная трава.',
+      'A pungent white-flowered desert perennial revered in Kazakh tradition as a sacred and disinfectant herb.',
+    ],
+    kyzylorda: [
+      'Қызылорда даласында, Байқоңыр мен Арал маңындағы құрғақ жазықтарда өте көп өседі; түтінімен үйді аластап, ауаны зарарсыздандырады.',
+      'Повсеместно растёт в степях Кызылорды, Байконура и Приаралья; дым сухих веток используют для окуривания дома.',
+      'Abundant across Kyzylorda, Baikonur and Aral plains; dried stems are burned traditionally to purify indoor air.',
+    ],
+    light: _fullSun,
+    water: ['Суаруды мүлде қажет етпейді', 'Не нуждается в поливе', 'Needs no watering'],
+    temp: ['−35°C-тан +48°C-қа дейін', 'От −35°C до +48°C', 'From −35°C to +48°C'],
+    soil: ['Құрғақ, сортаң және сазды дала топырағы', 'Сухие, солонцеватые и глинистые степные почвы', 'Dry, saline and clayey steppe soil'],
+    toxicity: ['Ішке қабылдағанда улы (гармин алкалоиды бар)!', 'Ядовита при приёме внутрь (содержит алкалоиды гармин и гармалин)!', 'Toxic if ingested (contains harmala alkaloids)!'],
+  ),
+  CatalogPlant(
+    id: 'halimodendron', category: CatalogCategory.native,
+    latin: 'Halimodendron halodendron', family: 'Fabaceae',
+    name: ['Шеңгел', 'Чингиль серебристый', 'Russian salt tree (Shengel)'],
+    description: [
+      'Күміс түсті ұсақ жапырақты, мамыр–маусымда күлгін-қызғылт гүлге оранатын тікенекті бұта. Жақсы бал жиналатын өсімдік.',
+      'Колючий кустарник с серебристыми листочками, в мае–июне покрывающийся множеством розово-лиловых цветков. Отличный медонос.',
+      'A spiny silver-leaved shrub covered with rosy-violet blossoms in May–June; an important desert honey plant.',
+    ],
+    kyzylorda: [
+      'Сырдария жағалауындағы тоғайларда, суару каналдарының бойында және сортаң жерлерде қалың бұта болып өседі.',
+      'Образует густые заросли в тугаях Сырдарьи, вдоль оросительных каналов и на солончаках Кызылординской области.',
+      'Forms dense thickets in Syr Darya tugai woodlands, along irrigation canals and on Kyzylorda salt flats.',
+    ],
+    light: _fullSun,
+    water: ['Құрғақшылық пен тұзды жер асты суына төзімді', 'Засухоустойчив, переносит близкие солёные грунтовые воды', 'Drought-hardy; tolerates saline groundwater'],
+    temp: ['−35°C-тан +46°C-қа дейін', 'От −35°C до +46°C', 'From −35°C to +46°C'],
+    soil: ['Сортаң, тұзды және құмдақ топырақ', 'Солончаки, засолённые и супесчаные почвы', 'Salt flats and sandy-saline soils'],
+    toxicity: ['Уытты емес, бірақ тікенегі өте өткір', 'Нетоксичен, но имеет очень острые колючки', 'Non-toxic, though armed with sharp spines'],
+  ),
+  CatalogPlant(
+    id: 'phragmites', category: CatalogCategory.native,
+    latin: 'Phragmites australis', family: 'Poaceae',
+    name: ['Қамыс (Құрақ)', 'Тростник южный (Камыш)', 'Common reed (Kamys)'],
+    description: [
+      'Биіктігі 3–4 метрге жететін, үлпілдек шашақ басты көпжылдық су жағалау өсімдігі. Құстар мен балықтарға пана болатын экожүйе тірегі.',
+      'Высокое (до 3–4 м) многолетнее прибрежное растение с пушистыми метёлками — основа водно-болотных экосистем.',
+      'A tall (3–4 m) waterside grass topped with feathery plumes, forming vital wetland habitat for birds and fish.',
+    ],
+    kyzylorda: [
+      'Сырдария атырауында, Қамбаш (Қамыстыбас) көлі мен Кіші Арал жағалауында ну қамыс қопаларын құрайды.',
+      'Образует обширные плавни в дельте Сырдарьи, вокруг озера Камыстыбас (Камбаш) и берегов Малого Арала.',
+      'Forms vast reedbeds across the Syr Darya delta, Lake Kamystybas (Kambash) and the Small Aral shores.',
+    ],
+    light: _fullSun,
+    water: ['Таяз суда және өзен-көл жағасында өседі', 'Растёт на мелководье и сырых берегах водоёмов', 'Grows in shallow water and wet riverbanks'],
+    temp: ['Аязға да, +45°C аптапқа да шыдамды', 'Переносит сильные морозы и летний зной до +45°C', 'Hardy in harsh winters and +45°C summers'],
+    soil: ['Лайлы, сулы-батпақты және тұздылау жағалау', 'Илистые, болотные и солоноватые грунты', 'Silty, marshy and brackish soils'],
+    toxicity: _nonToxic,
+  ),
+  CatalogPlant(
+    id: 'artemisia', category: CatalogCategory.native,
+    latin: 'Artemisia lerchiana', family: 'Asteraceae',
+    name: ['Ақ жусан (Жусан)', 'Полынь белоземельная (Жусан)', 'White steppe wormwood (Zhusan)'],
+    description: [
+      'Күміс-сұрғылт түкті, ащы-хош иісті жартылай бұташық — қазақ даласының мәңгілік символы («Жусан иісі»).',
+      'Серебристо-серый полукустарничек с горьковато-пряным степным ароматом — поэтический символ казахской степи.',
+      'A silvery-grey aromatic subshrub whose unmistakable scent (“the smell of Zhusan”) is an emblem of the Kazakh steppe.',
+    ],
+    kyzylorda: [
+      'Қызылорданың кең даласы мен Барсакелмес қорығының негізгі өсімдігі; күз бен қыста малға құнарлы жайылым.',
+      'Фоновое растение степей Кызылординской области и Барсакельмесского заповедника; ценный осенне-зимний корм.',
+      'A keystone plant of Kyzylorda steppes and Barsakelmes Nature Reserve, providing rich autumn-winter pasture.',
+    ],
+    light: _fullSun,
+    water: ['Аптап құрғақшылыққа бейімделген', 'Полностью адаптирована к пустынной засухе', 'Fully adapted to desert drought'],
+    temp: ['−40°C-тан +48°C-қа дейін', 'От −40°C до +48°C', 'From −40°C to +48°C'],
+    soil: ['Сұр, құмдақ және сортаңдау дала топырағы', 'Серозёмы, супесчаные и солонцеватые почвы', 'Sierozem, sandy-loam and slightly saline steppe soils'],
+    toxicity: ['Эфир майы көп — аллергиясы бар адамдарға сақ болу керек', 'Богата эфирными маслами — пыльца может вызывать аллергию', 'Rich in essential oils; pollen may trigger allergies'],
+  ),
+
   // ===================== Бөлме өсімдіктері =====================
   CatalogPlant(
     id: 'pelargonium', category: CatalogCategory.indoor,

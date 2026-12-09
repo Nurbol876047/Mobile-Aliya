@@ -21,8 +21,17 @@ class ProfileScreen extends StatelessWidget {
     return ListView(
       padding: EdgeInsets.fromLTRB(20, 16, 20, navBarClearance(context)),
       children: [
-        Text(tr('prof.title'),
-            style: const TextStyle(fontSize: 27, fontWeight: FontWeight.w800)),
+        Row(
+          children: [
+            const QunarLogo(size: 34, radius: 11),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(tr('prof.title'),
+                  style: const TextStyle(
+                      fontSize: 26, fontWeight: FontWeight.w900)),
+            ),
+          ],
+        ),
         const SizedBox(height: 16),
         Card(
           child: Padding(
@@ -115,8 +124,18 @@ class ProfileScreen extends StatelessWidget {
               const Divider(height: 1),
               ListTile(
                 title: Text(tr('prof.about')),
-                trailing: Text(kIsWeb ? 'FloraCare 1.0 · web' : 'FloraCare 1.0',
-                    style: TextStyle(color: muted)),
+                trailing: Text(kIsWeb ? 'QUNAR 1.0 · web' : 'QUNAR 1.0',
+                    style: TextStyle(color: muted, fontWeight: FontWeight.w800)),
+              ),
+              const Divider(height: 1),
+              ListTile(
+                leading: const Icon(Icons.logout, color: C.clayInk),
+                title: Text(
+                  tr('auth.logout'),
+                  style: const TextStyle(
+                      color: C.clayInk, fontWeight: FontWeight.w800),
+                ),
+                onTap: s.signOut,
               ),
             ],
           ),

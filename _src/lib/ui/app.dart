@@ -6,6 +6,7 @@ import '../state/app_state.dart';
 import 'screens/analyze_screen.dart';
 import 'screens/diary_screen.dart';
 import 'screens/home_screen.dart';
+import 'screens/login_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/plants_screen.dart';
 import 'screens/profile_screen.dart';
@@ -18,20 +19,23 @@ class FloraCareApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dark = context.select<AppState, bool>((s) => s.dark);
+    final authed = context.select<AppState, bool>((s) => s.isAuthenticated);
     final seen = context.select<AppState, bool>((s) => s.seenOnboarding);
     final lang = context.select<AppState, Lang>((s) => s.lang);
     return MaterialApp(
       // Тіл ауысқанда бүкіл интерфейс жаңа тілде қайта сызылады
       key: ValueKey(lang),
-      title: 'FloraCare',
+      title: 'QUNAR',
       debugShowCheckedModeBanner: false,
       theme: buildTheme(dark: false),
       darkTheme: buildTheme(dark: true),
       themeMode: dark ? ThemeMode.dark : ThemeMode.light,
       builder: (context, child) => PhoneFrame(child: child ?? const SizedBox()),
-      home: seen
-          ? RootNav(initialIndex: context.read<AppState>().navIndex)
-          : const OnboardingScreen(),
+      home: !seen
+          ? const OnboardingScreen()
+          : (!authed
+              ? const LoginScreen()
+              : RootNav(initialIndex: context.read<AppState>().navIndex)),
     );
   }
 }

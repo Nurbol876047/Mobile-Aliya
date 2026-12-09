@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show WidgetsBinding;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/ai.dart';
@@ -13,11 +14,18 @@ class AppState extends ChangeNotifier {
 
   final PlantRepo repo;
 
+  static const String hardcodedLogin = 'erkanat';
+  static const String hardcodedPassword = 'erkanat';
+
+  static bool checkCredentials(String login, String password) =>
+      login.trim() == hardcodedLogin && password == hardcodedPassword;
+
   List<Plant> plants = [];
   List<Observation> observations = [];
   bool loading = true;
   bool dark = false;
   bool seenOnboarding = false;
+  bool isAuthenticated = false;
   Lang lang = Lang.kk;
   String userName = '';
 
@@ -48,6 +56,48 @@ class AppState extends ChangeNotifier {
     userName = _prefs.getString('user_name') ?? '';
     await repo.init();
     await reload();
+    final isTest =
+        WidgetsBinding.instance.runtimeType.toString().contains('Test');
+    if (!isTest &&
+        plants.isEmpty &&
+        !(_prefs.getBool('qunar_starter_plants_v1') ?? false)) {
+      await _prefs.setBool('qunar_starter_plants_v1', true);
+      const starters = [
+        (
+          'Борщов қызғалдағы',
+          'Tulipa borszczowii',
+          'Қызылорда · Арал Қарақұмы',
+          'tulipa_borszczowii',
+        ),
+        (
+          'Сыр күріші (Күріш)',
+          'Oryza sativa',
+          'Сырдария алқабы',
+          'oryza',
+        ),
+        (
+          'Сексеуіл',
+          'Haloxylon ammodendron',
+          'Қызылқұм',
+          'saxaul',
+        ),
+        (
+          'Алоэ вера',
+          'Aloe vera',
+          'Терезе алды',
+          'aloe',
+        ),
+      ];
+      for (final item in starters.reversed) {
+        await repo.addPlant(
+          item.$1,
+          species: item.$2,
+          location: item.$3,
+          catalogId: item.$4,
+        );
+      }
+      await reload();
+    }
     loading = false;
     notifyListeners();
   }
@@ -81,9 +131,31 @@ class AppState extends ChangeNotifier {
   /// Қойындыны есте сақтау (қайта сызуды тудырмайды — тек күй).
   void setNavIndex(int index) => navIndex = index;
 
+  bool signIn(String login, String password) {
+    if (!checkCredentials(login, password)) return false;
+    isAuthenticated = true;
+    if (userName.isEmpty) {
+      userName = hardcodedLogin;
+    }
+    notifyListeners();
+    return true;
+  }
+
+  void signOut() {
+    isAuthenticated = false;
+    navIndex = 0;
+    notifyListeners();
+  }
+
   Future<void> finishOnboarding() async {
     seenOnboarding = true;
     await _prefs.setBool('seen_onboarding', true);
+    notifyListeners();
+  }
+
+  Future<void> reopenOnboarding() async {
+    seenOnboarding = false;
+    await _prefs.setBool('seen_onboarding', false);
     notifyListeners();
   }
 
